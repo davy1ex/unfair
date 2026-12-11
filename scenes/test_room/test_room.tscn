@@ -1,0 +1,17 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/test_room/test_room_geometry.tscn" id="1_geometry"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/level_intro.tscn" id="3_intro"]
+[ext_resource type="AudioStream" path="res://assets/audio/level_hum.wav" id="4_hum"]
+
+[node name="TestRoom" type="Node3D"]
+
+[node name="Geometry" parent="." instance=ExtResource("1_geometry")]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector3(0, 0.05, 3)
+
+[node name="LevelIntro" parent="." instance=ExtResource("3_intro")]
+location_title = "TEST CHAMBER"
+ambience = ExtResource("4_hum")

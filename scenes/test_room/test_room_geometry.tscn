@@ -1,0 +1,163 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Shader" path="res://shaders/grid_surface.gdshader" id="1_grid_shader"]
+
+[sub_resource type="ShaderMaterial" id="Material_floor"]
+shader = ExtResource("1_grid_shader")
+shader_parameter/base_color = Color(0.26, 0.33, 0.45, 1)
+shader_parameter/grid_color = Color(0.58, 0.67, 0.76, 1)
+shader_parameter/grid_count = Vector2(18, 24)
+shader_parameter/line_width = 0.018
+
+[sub_resource type="ShaderMaterial" id="Material_ceiling"]
+shader = ExtResource("1_grid_shader")
+shader_parameter/base_color = Color(0.16, 0.21, 0.31, 1)
+shader_parameter/grid_color = Color(0.46, 0.56, 0.66, 1)
+shader_parameter/grid_count = Vector2(18, 24)
+shader_parameter/line_width = 0.018
+
+[sub_resource type="ShaderMaterial" id="Material_north"]
+shader = ExtResource("1_grid_shader")
+shader_parameter/base_color = Color(0.22, 0.29, 0.41, 1)
+shader_parameter/grid_color = Color(0.52, 0.61, 0.71, 1)
+shader_parameter/grid_count = Vector2(18, 10)
+shader_parameter/line_width = 0.018
+
+[sub_resource type="ShaderMaterial" id="Material_south"]
+shader = ExtResource("1_grid_shader")
+shader_parameter/base_color = Color(0.22, 0.29, 0.41, 1)
+shader_parameter/grid_color = Color(0.52, 0.61, 0.71, 1)
+shader_parameter/grid_count = Vector2(18, 10)
+shader_parameter/line_width = 0.018
+
+[sub_resource type="ShaderMaterial" id="Material_west"]
+shader = ExtResource("1_grid_shader")
+shader_parameter/base_color = Color(0.24, 0.31, 0.43, 1)
+shader_parameter/grid_color = Color(0.54, 0.63, 0.73, 1)
+shader_parameter/grid_count = Vector2(10, 24)
+shader_parameter/line_width = 0.018
+
+[sub_resource type="ShaderMaterial" id="Material_east"]
+shader = ExtResource("1_grid_shader")
+shader_parameter/base_color = Color(0.24, 0.31, 0.43, 1)
+shader_parameter/grid_color = Color(0.54, 0.63, 0.73, 1)
+shader_parameter/grid_count = Vector2(10, 24)
+shader_parameter/line_width = 0.018
+
+[sub_resource type="PlaneMesh" id="Mesh_floor"]
+size = Vector2(18, 24)
+material = SubResource("Material_floor")
+
+[sub_resource type="PlaneMesh" id="Mesh_ceiling"]
+size = Vector2(18, 24)
+material = SubResource("Material_ceiling")
+
+[sub_resource type="PlaneMesh" id="Mesh_north"]
+size = Vector2(18, 10)
+material = SubResource("Material_north")
+
+[sub_resource type="PlaneMesh" id="Mesh_south"]
+size = Vector2(18, 10)
+material = SubResource("Material_south")
+
+[sub_resource type="PlaneMesh" id="Mesh_west"]
+size = Vector2(10, 24)
+material = SubResource("Material_west")
+
+[sub_resource type="PlaneMesh" id="Mesh_east"]
+size = Vector2(10, 24)
+material = SubResource("Material_east")
+
+[sub_resource type="BoxShape3D" id="Collision_floor"]
+size = Vector3(18, 0.3, 24)
+
+[sub_resource type="BoxShape3D" id="Collision_ceiling"]
+size = Vector3(18, 0.3, 24)
+
+[sub_resource type="BoxShape3D" id="Collision_north_south"]
+size = Vector3(18, 10, 0.3)
+
+[sub_resource type="BoxShape3D" id="Collision_west_east"]
+size = Vector3(0.3, 10, 24)
+
+[sub_resource type="Environment" id="Environment_test_room"]
+background_mode = 1
+background_color = Color(0.015, 0.022, 0.038, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.62, 0.75, 1)
+ambient_light_energy = 1.15
+
+[node name="TestRoomGeometry" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_test_room")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+position = Vector3(0, 8, 0)
+light_color = Color(0.78, 0.87, 1, 1)
+light_energy = 1.6
+omni_range = 28.0
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+position = Vector3(0, -0.15, 0)
+shape = SubResource("Collision_floor")
+
+[node name="Surface" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("Mesh_floor")
+
+[node name="Ceiling" type="StaticBody3D" parent="."]
+position = Vector3(0, 10.15, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ceiling"]
+shape = SubResource("Collision_ceiling")
+
+[node name="Surface" type="MeshInstance3D" parent="Ceiling"]
+position = Vector3(0, -0.15, 0)
+rotation_degrees = Vector3(180, 0, 0)
+mesh = SubResource("Mesh_ceiling")
+
+[node name="NorthWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 5, -12.15)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NorthWall"]
+shape = SubResource("Collision_north_south")
+
+[node name="Surface" type="MeshInstance3D" parent="NorthWall"]
+position = Vector3(0, 0, 0.15)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("Mesh_north")
+
+[node name="SouthWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 5, 12.15)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SouthWall"]
+shape = SubResource("Collision_north_south")
+
+[node name="Surface" type="MeshInstance3D" parent="SouthWall"]
+position = Vector3(0, 0, -0.15)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("Mesh_south")
+
+[node name="WestWall" type="StaticBody3D" parent="."]
+position = Vector3(-9.15, 5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WestWall"]
+shape = SubResource("Collision_west_east")
+
+[node name="Surface" type="MeshInstance3D" parent="WestWall"]
+position = Vector3(0.15, 0, 0)
+rotation_degrees = Vector3(0, 0, -90)
+mesh = SubResource("Mesh_west")
+
+[node name="EastWall" type="StaticBody3D" parent="."]
+position = Vector3(9.15, 5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EastWall"]
+shape = SubResource("Collision_west_east")
+
+[node name="Surface" type="MeshInstance3D" parent="EastWall"]
+position = Vector3(-0.15, 0, 0)
+rotation_degrees = Vector3(0, 0, 90)
+mesh = SubResource("Mesh_east")

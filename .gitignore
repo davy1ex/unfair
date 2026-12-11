@@ -1,0 +1,5 @@
+# Godot editor/import cache is local and can be regenerated.
+.godot/
+
+# macOS Finder metadata.
+.DS_Store
