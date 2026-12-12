@@ -1,0 +1,61 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/level_02_requirements_geometry.tscn" id="1_geometry"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/level_intro.tscn" id="3_intro"]
+[ext_resource type="AudioStream" path="res://assets/audio/level_hum.wav" id="4_hum"]
+[ext_resource type="PackedScene" path="res://scenes/shared/exit_door.tscn" id="5_door"]
+[ext_resource type="PackedScene" path="res://scenes/shared/exit_boundary.tscn" id="6_exit"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_hud.tscn" id="7_hud"]
+[ext_resource type="PackedScene" path="res://scenes/shared/mass_cube.tscn" id="8_cube"]
+[ext_resource type="PackedScene" path="res://scenes/shared/pressure_plate.tscn" id="9_plate"]
+[ext_resource type="Script" path="res://scripts/shared/plate_mass_condition.gd" id="10_condition"]
+[ext_resource type="Script" path="res://scripts/shared/inspector_registry.gd" id="11_registry"]
+[ext_resource type="Script" path="res://scripts/shared/object_carry_controller.gd" id="12_carry"]
+[ext_resource type="PackedScene" path="res://scenes/shared/object_inspector.tscn" id="13_inspector"]
+[ext_resource type="Script" path="res://scripts/levels/level_02_requirements.gd" id="14_level"]
+
+[node name="Level02Requirements" type="Node3D"]
+script = ExtResource("14_level")
+
+[node name="Geometry" parent="." instance=ExtResource("1_geometry")]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector3(0, 0.05, 6.6)
+initial_pitch_degrees = -16.0
+
+[node name="Cube" parent="." instance=ExtResource("8_cube")]
+position = Vector3(0, 0.55, 2.8)
+
+[node name="PressurePlate" parent="." instance=ExtResource("9_plate")]
+position = Vector3(0, 0, -1.8)
+
+[node name="PlateMassCondition" type="Node" parent="."]
+script = ExtResource("10_condition")
+pressure_plate_path = NodePath("../PressurePlate")
+
+[node name="ExitDoor" parent="." instance=ExtResource("5_door")]
+position = Vector3(0, 0, -6.4)
+condition_path = NodePath("../PlateMassCondition")
+
+[node name="ExitBoundary" parent="." instance=ExtResource("6_exit")]
+position = Vector3(0, 0, -10.7)
+
+[node name="InteractionHud" parent="." instance=ExtResource("7_hud")]
+interaction_distance = 4.5
+
+[node name="InspectorRegistry" type="Node" parent="."]
+script = ExtResource("11_registry")
+
+[node name="ObjectCarryController" type="Node3D" parent="."]
+script = ExtResource("12_carry")
+player_path = NodePath("../Player")
+camera_path = NodePath("../Player/HeadPivot/Camera3D")
+
+[node name="ObjectInspector" parent="." instance=ExtResource("13_inspector")]
+registry_path = NodePath("../InspectorRegistry")
+player_path = NodePath("../Player")
+
+[node name="LevelIntro" parent="." instance=ExtResource("3_intro")]
+location_title = "LEVEL II — ТРЕБОВАНИЯ"
+ambience = ExtResource("4_hum")

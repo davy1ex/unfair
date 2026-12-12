@@ -4,7 +4,9 @@ extends StaticBody3D
 @export var closed_message: String = "Door closed"
 
 var _is_open: bool = false
+var collision_enabled: bool = true
 var _open_material := StandardMaterial3D.new()
+var _door_tween: Tween
 
 
 func _ready() -> void:
@@ -16,6 +18,7 @@ func _ready() -> void:
 	_open_material.emission_energy_multiplier = 0.35
 	$FrameOpen.visible = false
 	$OpenGlow.visible = false
+	$Blocker.set_deferred("disabled", not collision_enabled)
 
 
 func get_interaction_prompt() -> String:
@@ -41,6 +44,46 @@ func open_if_condition_satisfied() -> bool:
 	return true
 
 
+func get_inspector_property(property_id: String) -> Variant:
+	if property_id == "collision_enabled":
+		return collision_enabled
+	return null
+
+
+func set_inspector_property(property_id: String, value: Variant) -> bool:
+	if property_id != "collision_enabled" or typeof(value) != TYPE_BOOL:
+		return false
+	collision_enabled = value
+	if collision_enabled and _is_open:
+		_close()
+	else:
+		$Blocker.set_deferred("disabled", not collision_enabled)
+	return true
+
+
+func get_inspector_actions() -> Array[Dictionary]:
+	if _is_open:
+		return []
+	return [{"id": "try_open", "label": "Try to open door"}]
+
+
+func perform_inspector_action(action_id: String) -> String:
+	if action_id == "try_open":
+		return interact()
+	return "This action is not available."
+
+
+func get_inspector_status() -> String:
+	return "%s; collision %s" % [
+		"OPEN" if _is_open else "CLOSED",
+		"ENABLED" if collision_enabled else "DISABLED",
+	]
+
+
+func get_inspector_logic() -> String:
+	return "E opens the door when its condition is satisfied\nExit is recorded only at ExitBoundary"
+
+
 func _condition_is_satisfied() -> bool:
 	var condition := get_node_or_null(condition_path)
 	return (
@@ -52,6 +95,7 @@ func _condition_is_satisfied() -> bool:
 
 func _open() -> void:
 	_is_open = true
+	collision_enabled = false
 	$OpenSound.play()
 	$Blocker.set_deferred("disabled", true)
 	$FrameClosed.visible = false
@@ -59,5 +103,25 @@ func _open() -> void:
 	$FrameOpen.visible = true
 	$OpenGlow.visible = true
 	$DoorLeaf.material_override = _open_material
-	var open_tween := create_tween()
-	open_tween.tween_property($DoorLeaf, "position:y", 4.15, 0.65)
+	if is_instance_valid(_door_tween) and _door_tween.is_running():
+		_door_tween.kill()
+	_door_tween = create_tween()
+	_door_tween.tween_property($DoorLeaf, "position:y", 4.15, 0.65)
+
+
+func _close() -> void:
+	if is_instance_valid(_door_tween) and _door_tween.is_running():
+		_door_tween.kill()
+	_is_open = false
+	collision_enabled = true
+	$Blocker.set_deferred("disabled", false)
+	$FrameClosed.visible = true
+	$ClosedGlow.visible = true
+	$FrameOpen.visible = false
+	$OpenGlow.visible = false
+	$DoorLeaf.material_override = null
+	$DoorLeaf.position.y = 1.35
+
+
+func reset_room_state() -> void:
+	_close()

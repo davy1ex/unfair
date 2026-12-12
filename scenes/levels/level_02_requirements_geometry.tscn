@@ -1,0 +1,197 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Shader" path="res://shaders/grid_surface.gdshader" id="1_grid"]
+
+[sub_resource type="ShaderMaterial" id="FloorGrid"]
+shader = ExtResource("1_grid")
+shader_parameter/base_color = Color(0.26, 0.32, 0.42, 1)
+shader_parameter/grid_color = Color(0.58, 0.66, 0.76, 1)
+shader_parameter/grid_count = Vector2(12, 24)
+shader_parameter/line_width = 0.018
+
+[sub_resource type="ShaderMaterial" id="WallGrid"]
+shader = ExtResource("1_grid")
+shader_parameter/base_color = Color(0.2, 0.26, 0.36, 1)
+shader_parameter/grid_color = Color(0.49, 0.57, 0.68, 1)
+shader_parameter/grid_count = Vector2(12, 6)
+shader_parameter/line_width = 0.018
+
+[sub_resource type="PlaneMesh" id="FloorMesh"]
+size = Vector2(12, 24)
+material = SubResource("FloorGrid")
+
+[sub_resource type="PlaneMesh" id="CeilingMesh"]
+size = Vector2(12, 24)
+material = SubResource("WallGrid")
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(12, 0.3, 24)
+
+[sub_resource type="BoxShape3D" id="CeilingShape"]
+size = Vector3(12, 0.25, 24)
+
+[sub_resource type="BoxShape3D" id="SideWallShape"]
+size = Vector3(0.3, 6, 24)
+
+[sub_resource type="BoxMesh" id="SideWallMesh"]
+size = Vector3(0.3, 6, 24)
+
+[sub_resource type="BoxShape3D" id="EndWallShape"]
+size = Vector3(12, 6, 0.3)
+
+[sub_resource type="BoxMesh" id="EndWallMesh"]
+size = Vector3(12, 6, 0.3)
+
+[sub_resource type="BoxShape3D" id="DoorSideShape"]
+size = Vector3(4.8, 6, 0.3)
+
+[sub_resource type="BoxMesh" id="DoorSideMesh"]
+size = Vector3(4.8, 6, 0.3)
+
+[sub_resource type="BoxShape3D" id="DoorHeaderShape"]
+size = Vector3(2.4, 1.4, 0.3)
+
+[sub_resource type="BoxMesh" id="DoorHeaderMesh"]
+size = Vector3(2.4, 1.4, 0.3)
+
+[sub_resource type="BoxShape3D" id="SignShape"]
+size = Vector3(2.5, 2.2, 0.16)
+
+[sub_resource type="BoxMesh" id="SignMesh"]
+size = Vector3(2.5, 2.2, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="SignMaterial"]
+albedo_color = Color(0.055, 0.09, 0.14, 1)
+metallic = 0.52
+roughness = 0.38
+emission_enabled = true
+emission = Color(0.025, 0.12, 0.19, 1)
+emission_energy_multiplier = 0.55
+
+[sub_resource type="Environment" id="LevelEnvironment"]
+background_mode = 1
+background_color = Color(0.012, 0.018, 0.03, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.53, 0.61, 0.73, 1)
+ambient_light_energy = 1.1
+
+[node name="Level02Geometry" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("LevelEnvironment")
+
+[node name="MainLight" type="OmniLight3D" parent="."]
+position = Vector3(0.3, 4.7, 0.4)
+light_color = Color(0.76, 0.85, 1, 1)
+light_energy = 1.75
+omni_range = 18.0
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+position = Vector3(0, -0.15, -2)
+shape = SubResource("FloorShape")
+
+[node name="Surface" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, 0, -2)
+mesh = SubResource("FloorMesh")
+
+[node name="Ceiling" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ceiling"]
+position = Vector3(0, 6.25, -2)
+shape = SubResource("CeilingShape")
+
+[node name="Surface" type="MeshInstance3D" parent="Ceiling"]
+position = Vector3(0, 6.12, -2)
+rotation_degrees = Vector3(180, 0, 0)
+mesh = SubResource("CeilingMesh")
+
+[node name="WestWall" type="StaticBody3D" parent="."]
+position = Vector3(-6.15, 3, -1.75)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WestWall"]
+shape = SubResource("SideWallShape")
+
+[node name="Surface" type="MeshInstance3D" parent="WestWall"]
+mesh = SubResource("SideWallMesh")
+material_override = SubResource("WallGrid")
+
+[node name="EastWall" type="StaticBody3D" parent="."]
+position = Vector3(6.15, 3, -1.75)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EastWall"]
+shape = SubResource("SideWallShape")
+
+[node name="Surface" type="MeshInstance3D" parent="EastWall"]
+mesh = SubResource("SideWallMesh")
+material_override = SubResource("WallGrid")
+
+[node name="StartEndWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 3, 10.1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StartEndWall"]
+shape = SubResource("EndWallShape")
+
+[node name="Surface" type="MeshInstance3D" parent="StartEndWall"]
+mesh = SubResource("EndWallMesh")
+material_override = SubResource("WallGrid")
+
+[node name="ExitEndWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 3, -13.6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitEndWall"]
+shape = SubResource("EndWallShape")
+
+[node name="Surface" type="MeshInstance3D" parent="ExitEndWall"]
+mesh = SubResource("EndWallMesh")
+material_override = SubResource("WallGrid")
+
+[node name="DoorLeftWall" type="StaticBody3D" parent="."]
+position = Vector3(-3.6, 3, -6.4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorLeftWall"]
+shape = SubResource("DoorSideShape")
+
+[node name="Surface" type="MeshInstance3D" parent="DoorLeftWall"]
+mesh = SubResource("DoorSideMesh")
+material_override = SubResource("WallGrid")
+
+[node name="DoorRightWall" type="StaticBody3D" parent="."]
+position = Vector3(3.6, 3, -6.4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorRightWall"]
+shape = SubResource("DoorSideShape")
+
+[node name="Surface" type="MeshInstance3D" parent="DoorRightWall"]
+mesh = SubResource("DoorSideMesh")
+material_override = SubResource("WallGrid")
+
+[node name="DoorHeader" type="StaticBody3D" parent="."]
+position = Vector3(0, 5.3, -6.4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorHeader"]
+shape = SubResource("DoorHeaderShape")
+
+[node name="Surface" type="MeshInstance3D" parent="DoorHeader"]
+mesh = SubResource("DoorHeaderMesh")
+material_override = SubResource("WallGrid")
+
+[node name="RequirementSign" type="Node3D" parent="."]
+position = Vector3(-4.15, 2.15, -2.0)
+
+[node name="Panel" type="MeshInstance3D" parent="RequirementSign"]
+mesh = SubResource("SignMesh")
+material_override = SubResource("SignMaterial")
+
+[node name="Text" type="Label3D" parent="RequirementSign"]
+position = Vector3(0, 0, 0.09)
+text = "REQUIREMENT\n100 KG ON PLATE"
+font_size = 30
+modulate = Color(0.78, 0.91, 1, 1)
+outline_modulate = Color(0.015, 0.035, 0.065, 1)
+outline_size = 5
+pixel_size = 0.0035
+width = 2.3
+horizontal_alignment = 1
+vertical_alignment = 1

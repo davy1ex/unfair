@@ -1,0 +1,57 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/shared/mass_cube.gd" id="1_cube"]
+[ext_resource type="Script" path="res://scripts/shared/inspectable_entity.gd" id="2_inspectable"]
+
+[sub_resource type="BoxShape3D" id="CubeShape"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="CubeMesh"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="CubeMaterial"]
+albedo_color = Color(0.26, 0.39, 0.52, 1)
+metallic = 0.35
+roughness = 0.32
+
+[node name="MassCube" type="RigidBody3D" groups=["interactable"]]
+mass = 10.0
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 8
+script = ExtResource("1_cube")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CubeShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("CubeMesh")
+material_override = SubResource("CubeMaterial")
+
+[node name="FrontLabel" type="Label3D" parent="."]
+position = Vector3(0, 0.04, 0.506)
+text = "10 KG"
+font_size = 48
+modulate = Color(0.85, 0.95, 1, 1)
+outline_modulate = Color(0.015, 0.035, 0.065, 1)
+outline_size = 5
+pixel_size = 0.004
+width = 1.1
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackLabel" type="Label3D" parent="."]
+position = Vector3(0, 0.04, -0.506)
+rotation_degrees = Vector3(0, 180, 0)
+text = "MAINTENANCE ACCESS:\nF1"
+font_size = 25
+modulate = Color(1, 0.72, 0.34, 1)
+outline_modulate = Color(0.015, 0.035, 0.065, 1)
+outline_size = 5
+pixel_size = 0.004
+width = 1.2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InspectableEntity" type="Node" parent="."]
+script = ExtResource("2_inspectable")

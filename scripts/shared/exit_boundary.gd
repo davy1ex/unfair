@@ -14,3 +14,7 @@ func _on_body_entered(body: Node3D) -> void:
 		return
 	_has_completed = true
 	level_completed.emit()
+
+
+func reset_state() -> void:
+	_has_completed = false
