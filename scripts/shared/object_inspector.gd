@@ -17,6 +17,8 @@ var _identity_label: Label
 var _description_label: Label
 var _status_label: Label
 var _logic_label: Label
+var _entity_picker_title: Label
+var _entity_picker_box: VBoxContainer
 var _properties_box: VBoxContainer
 var _actions_box: VBoxContainer
 var _feedback_label: Label
@@ -92,9 +94,10 @@ func _render_entity() -> void:
 	for child in _actions_box.get_children():
 		child.queue_free()
 	_feedback_label.text = ""
+	_render_entity_picker()
 	if _selected_entity == null:
 		_identity_label.text = "NO REGISTERED OBJECT"
-		_description_label.text = "Aim at a supported object, close the inspector, then press F1 again."
+		_description_label.text = "Aim at a supported object or select a scene entity below."
 		_status_label.text = "Status: —"
 		_logic_label.text = "Logic: —"
 		_reset_object_button.disabled = true
@@ -114,6 +117,32 @@ func _render_entity() -> void:
 	if properties.is_empty():
 		var empty_label := _make_label("No editable properties", Color(0.56, 0.64, 0.72), 13)
 		_properties_box.add_child(empty_label)
+
+
+func _render_entity_picker() -> void:
+	for child in _entity_picker_box.get_children():
+		child.queue_free()
+	var entities := _registry.get_entities_available_without_aim()
+	if entities.is_empty():
+		_entity_picker_title.visible = false
+		_entity_picker_box.visible = false
+		return
+	_entity_picker_title.visible = true
+	_entity_picker_box.visible = true
+	for entity in entities:
+		var snapshot := entity.get_inspector_snapshot()
+		var entity_id := str(snapshot.get("entity_id", ""))
+		var button := Button.new()
+		button.text = "%s  /  %s" % [snapshot.get("display_name", "Object"), entity_id]
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.disabled = entity == _selected_entity
+		button.pressed.connect(_on_entity_picker_pressed.bind(entity_id))
+		_entity_picker_box.add_child(button)
+
+
+func _on_entity_picker_pressed(entity_id: String) -> void:
+	_selected_entity = _registry.get_entity(entity_id)
+	_render_entity()
 
 
 func _add_property_editor(property: Dictionary) -> void:
@@ -290,6 +319,11 @@ func _build_panel() -> void:
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content.add_theme_constant_override("separation", 10)
 	scroll.add_child(content)
+	_entity_picker_title = _make_label("SCENE ENTITIES", Color(0.4, 0.8, 0.95), 12)
+	content.add_child(_entity_picker_title)
+	_entity_picker_box = VBoxContainer.new()
+	_entity_picker_box.add_theme_constant_override("separation", 4)
+	content.add_child(_entity_picker_box)
 	content.add_child(_make_label("PROPERTIES", Color(0.4, 0.8, 0.95), 12))
 	_properties_box = VBoxContainer.new()
 	_properties_box.add_theme_constant_override("separation", 9)

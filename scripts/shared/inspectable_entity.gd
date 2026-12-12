@@ -5,6 +5,7 @@ var entity_id: String = ""
 var display_name: String = ""
 var description: String = ""
 var property_schema: Array = []
+var available_without_aim: bool = false
 var _entity: Node
 
 
@@ -13,13 +14,15 @@ func configure(
 	registered_id: String,
 	registered_name: String,
 	registered_description: String,
-	properties: Array
+	properties: Array,
+	allow_selection_without_aim: bool = false
 ) -> void:
 	_entity = entity
 	entity_id = registered_id
 	display_name = registered_name
 	description = registered_description
 	property_schema = properties.duplicate(true)
+	available_without_aim = allow_selection_without_aim
 	add_to_group("inspector_entities")
 
 
@@ -41,6 +44,7 @@ func get_inspector_snapshot() -> Dictionary:
 		"entity_id": entity_id,
 		"display_name": display_name,
 		"description": description,
+		"available_without_aim": available_without_aim,
 		"properties": properties,
 		"actions": actions,
 		"status": str(_entity.call("get_inspector_status")) if _entity.has_method("get_inspector_status") else "",

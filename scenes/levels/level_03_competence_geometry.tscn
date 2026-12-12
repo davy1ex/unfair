@@ -1,0 +1,243 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Shader" path="res://shaders/grid_surface.gdshader" id="1_grid"]
+
+[sub_resource type="ShaderMaterial" id="FloorGrid"]
+shader = ExtResource("1_grid")
+shader_parameter/base_color = Color(0.17, 0.23, 0.33, 1)
+shader_parameter/grid_color = Color(0.43, 0.53, 0.67, 1)
+shader_parameter/grid_count = Vector2(32, 54)
+shader_parameter/line_width = 0.014
+
+[sub_resource type="ShaderMaterial" id="WallGrid"]
+shader = ExtResource("1_grid")
+shader_parameter/base_color = Color(0.13, 0.19, 0.28, 1)
+shader_parameter/grid_color = Color(0.38, 0.48, 0.63, 1)
+shader_parameter/grid_count = Vector2(20, 32)
+shader_parameter/line_width = 0.018
+
+[sub_resource type="ShaderMaterial" id="PlatformGrid"]
+shader = ExtResource("1_grid")
+shader_parameter/base_color = Color(0.23, 0.3, 0.4, 1)
+shader_parameter/grid_color = Color(0.57, 0.7, 0.83, 1)
+shader_parameter/grid_count = Vector2(8, 6)
+shader_parameter/line_width = 0.024
+
+[sub_resource type="StandardMaterial3D" id="SignMaterial"]
+albedo_color = Color(0.045, 0.08, 0.13, 1)
+metallic = 0.48
+roughness = 0.36
+emission_enabled = true
+emission = Color(0.015, 0.1, 0.17, 1)
+emission_energy_multiplier = 0.45
+
+[sub_resource type="PlaneMesh" id="PitMesh"]
+size = Vector2(24, 46)
+material = SubResource("FloorGrid")
+
+[sub_resource type="BoxShape3D" id="SideWallShape"]
+size = Vector3(0.6, 24, 46)
+
+[sub_resource type="BoxMesh" id="SideWallMesh"]
+size = Vector3(0.6, 24, 46)
+material = SubResource("WallGrid")
+
+[sub_resource type="BoxShape3D" id="EndWallShape"]
+size = Vector3(24, 24, 0.6)
+
+[sub_resource type="BoxMesh" id="EndWallMesh"]
+size = Vector3(24, 24, 0.6)
+material = SubResource("WallGrid")
+
+[sub_resource type="BoxShape3D" id="CeilingShape"]
+size = Vector3(24, 0.5, 46)
+
+[sub_resource type="BoxMesh" id="CeilingMesh"]
+size = Vector3(24, 0.5, 46)
+material = SubResource("WallGrid")
+
+[sub_resource type="BoxShape3D" id="StartPlatformShape"]
+size = Vector3(8, 0.5, 7)
+
+[sub_resource type="BoxMesh" id="StartPlatformMesh"]
+size = Vector3(8, 0.5, 7)
+material = SubResource("PlatformGrid")
+
+[sub_resource type="BoxShape3D" id="WidePlatformShape"]
+size = Vector3(4, 0.5, 3)
+
+[sub_resource type="BoxMesh" id="WidePlatformMesh"]
+size = Vector3(4, 0.5, 3)
+material = SubResource("PlatformGrid")
+
+[sub_resource type="BoxShape3D" id="ExitPlatformShape"]
+size = Vector3(6, 0.5, 9)
+
+[sub_resource type="BoxMesh" id="ExitPlatformMesh"]
+size = Vector3(6, 0.5, 9)
+material = SubResource("PlatformGrid")
+
+[sub_resource type="BoxMesh" id="SignPanelMesh"]
+size = Vector3(6.7, 1.4, 0.18)
+material = SubResource("SignMaterial")
+
+[sub_resource type="Environment" id="LevelEnvironment"]
+background_mode = 1
+background_color = Color(0.01, 0.016, 0.028, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.52, 0.62, 0.76, 1)
+ambient_light_energy = 1.15
+
+[node name="Level03Geometry" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("LevelEnvironment")
+
+[node name="MainLight" type="OmniLight3D" parent="."]
+position = Vector3(0, 10, -5)
+light_color = Color(0.72, 0.84, 1, 1)
+light_energy = 2.0
+omni_range = 34.0
+
+[node name="StartLight" type="OmniLight3D" parent="."]
+position = Vector3(-4, 6, 9)
+light_color = Color(0.18, 0.58, 0.87, 1)
+light_energy = 1.35
+omni_range = 12.0
+
+[node name="ExitLight" type="OmniLight3D" parent="."]
+position = Vector3(0, 10, -21)
+light_color = Color(0.35, 0.72, 1, 1)
+light_energy = 1.65
+omni_range = 13.0
+
+[node name="PitSurface" type="MeshInstance3D" parent="."]
+position = Vector3(0, -5.8, -5)
+mesh = SubResource("PitMesh")
+
+[node name="WestWall" type="StaticBody3D" parent="."]
+position = Vector3(-11.7, 6.5, -5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WestWall"]
+shape = SubResource("SideWallShape")
+
+[node name="Surface" type="MeshInstance3D" parent="WestWall"]
+mesh = SubResource("SideWallMesh")
+
+[node name="EastWall" type="StaticBody3D" parent="."]
+position = Vector3(11.7, 6.5, -5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EastWall"]
+shape = SubResource("SideWallShape")
+
+[node name="Surface" type="MeshInstance3D" parent="EastWall"]
+mesh = SubResource("SideWallMesh")
+
+[node name="StartEndWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 6.5, 18)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StartEndWall"]
+shape = SubResource("EndWallShape")
+
+[node name="Surface" type="MeshInstance3D" parent="StartEndWall"]
+mesh = SubResource("EndWallMesh")
+
+[node name="ExitEndWall" type="StaticBody3D" parent="."]
+position = Vector3(0, 6.5, -28)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitEndWall"]
+shape = SubResource("EndWallShape")
+
+[node name="Surface" type="MeshInstance3D" parent="ExitEndWall"]
+mesh = SubResource("EndWallMesh")
+
+[node name="Ceiling" type="StaticBody3D" parent="."]
+position = Vector3(0, 19, -5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ceiling"]
+shape = SubResource("CeilingShape")
+
+[node name="Surface" type="MeshInstance3D" parent="Ceiling"]
+mesh = SubResource("CeilingMesh")
+
+[node name="StartPlatform" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.25, 10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StartPlatform"]
+shape = SubResource("StartPlatformShape")
+
+[node name="Surface" type="MeshInstance3D" parent="StartPlatform"]
+mesh = SubResource("StartPlatformMesh")
+
+[node name="Platform01" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.4, -0.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform01"]
+shape = SubResource("WidePlatformShape")
+
+[node name="Surface" type="MeshInstance3D" parent="Platform01"]
+mesh = SubResource("WidePlatformMesh")
+
+[node name="Platform02" type="StaticBody3D" parent="."]
+position = Vector3(3, 1.05, -4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform02"]
+shape = SubResource("WidePlatformShape")
+
+[node name="Surface" type="MeshInstance3D" parent="Platform02"]
+mesh = SubResource("WidePlatformMesh")
+
+[node name="Platform03" type="StaticBody3D" parent="."]
+position = Vector3(-2, 1.7, -7.7)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform03"]
+shape = SubResource("WidePlatformShape")
+
+[node name="Surface" type="MeshInstance3D" parent="Platform03"]
+mesh = SubResource("WidePlatformMesh")
+
+[node name="Platform04" type="StaticBody3D" parent="."]
+position = Vector3(7, 3.1, -14.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform04"]
+shape = SubResource("WidePlatformShape")
+
+[node name="Surface" type="MeshInstance3D" parent="Platform04"]
+mesh = SubResource("WidePlatformMesh")
+
+[node name="Platform05" type="StaticBody3D" parent="."]
+position = Vector3(0, 3.8, -17.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform05"]
+shape = SubResource("WidePlatformShape")
+
+[node name="Surface" type="MeshInstance3D" parent="Platform05"]
+mesh = SubResource("WidePlatformMesh")
+
+[node name="ExitPlatform" type="StaticBody3D" parent="."]
+position = Vector3(0, 4.5, -21)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitPlatform"]
+shape = SubResource("ExitPlatformShape")
+
+[node name="Surface" type="MeshInstance3D" parent="ExitPlatform"]
+mesh = SubResource("ExitPlatformMesh")
+
+[node name="CompetenceSign" type="Node3D" parent="."]
+position = Vector3(-11.25, 5.5, 2.4)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Panel" type="MeshInstance3D" parent="CompetenceSign"]
+mesh = SubResource("SignPanelMesh")
+
+[node name="Text" type="Label3D" parent="CompetenceSign"]
+position = Vector3(0, 0, 0.12)
+text = "DEMONSTRATE YOUR SKILLS"
+font_size = 34
+modulate = Color(0.79, 0.91, 1, 1)
+outline_modulate = Color(0.012, 0.03, 0.055, 1)
+outline_size = 6
+pixel_size = 0.006
+width = 6.5
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -85,6 +85,8 @@ func get_inspector_logic() -> String:
 
 
 func _condition_is_satisfied() -> bool:
+	if condition_path.is_empty():
+		return true
 	var condition := get_node_or_null(condition_path)
 	return (
 		condition != null

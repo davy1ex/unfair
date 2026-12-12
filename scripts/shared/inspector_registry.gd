@@ -19,6 +19,17 @@ func get_entity(entity_id: String) -> InspectableEntity:
 	return _entities.get(entity_id) as InspectableEntity
 
 
+func get_entities_available_without_aim() -> Array[InspectableEntity]:
+	var result: Array[InspectableEntity] = []
+	var entity_ids: Array = _entities.keys()
+	entity_ids.sort()
+	for entity_id in entity_ids:
+		var entity := _entities[entity_id] as InspectableEntity
+		if entity != null and entity.available_without_aim:
+			result.append(entity)
+	return result
+
+
 func find_entity_for_node(node: Node) -> InspectableEntity:
 	var current := node
 	while current != null:

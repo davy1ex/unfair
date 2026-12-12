@@ -1,0 +1,69 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/level_03_competence_geometry.tscn" id="1_geometry"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/level_intro.tscn" id="3_intro"]
+[ext_resource type="AudioStream" path="res://assets/audio/level_hum.wav" id="4_hum"]
+[ext_resource type="PackedScene" path="res://scenes/shared/exit_door.tscn" id="5_door"]
+[ext_resource type="PackedScene" path="res://scenes/shared/exit_boundary.tscn" id="6_exit"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_hud.tscn" id="7_hud"]
+[ext_resource type="Script" path="res://scripts/shared/inspector_registry.gd" id="8_registry"]
+[ext_resource type="PackedScene" path="res://scenes/shared/object_inspector.tscn" id="9_inspector"]
+[ext_resource type="Script" path="res://scripts/levels/level_03_competence.gd" id="10_level"]
+[ext_resource type="Script" path="res://scripts/player/player_parameters.gd" id="11_parameters"]
+[ext_resource type="Script" path="res://scripts/shared/world_physics.gd" id="12_world"]
+[ext_resource type="Script" path="res://scripts/shared/inspectable_entity.gd" id="13_inspectable"]
+[ext_resource type="PackedScene" path="res://scenes/shared/moving_platform.tscn" id="14_moving_platform"]
+
+[sub_resource type="Resource" id="Level3PlayerParameters"]
+script = ExtResource("11_parameters")
+move_speed = 5.2
+jump_velocity = 5.4
+gravity = 12.0
+mouse_sensitivity = 0.0025
+min_pitch_degrees = -85.0
+max_pitch_degrees = 85.0
+
+[node name="Level03Competence" type="Node3D"]
+script = ExtResource("10_level")
+
+[node name="Geometry" parent="." instance=ExtResource("1_geometry")]
+
+[node name="World" type="Node" parent="."]
+script = ExtResource("12_world")
+
+[node name="InspectableEntity" type="Node" parent="World"]
+script = ExtResource("13_inspectable")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector3(0, 0.04, 10.5)
+parameters = SubResource("Level3PlayerParameters")
+world_physics_path = NodePath("../World")
+
+[node name="InspectableEntity" type="Node" parent="Player"]
+script = ExtResource("13_inspectable")
+
+[node name="MovingPlatform" parent="." instance=ExtResource("14_moving_platform")]
+position = Vector3(-4, 2.65, -11.2)
+speed = 2.4
+movement_range = 6.0
+
+[node name="ExitDoor" parent="." instance=ExtResource("5_door")]
+position = Vector3(0, 4.75, -20.4)
+
+[node name="ExitBoundary" parent="." instance=ExtResource("6_exit")]
+position = Vector3(0, 4.75, -23.8)
+
+[node name="InteractionHud" parent="." instance=ExtResource("7_hud")]
+interaction_distance = 4.5
+
+[node name="InspectorRegistry" type="Node" parent="."]
+script = ExtResource("8_registry")
+
+[node name="ObjectInspector" parent="." instance=ExtResource("9_inspector")]
+registry_path = NodePath("../InspectorRegistry")
+player_path = NodePath("../Player")
+
+[node name="LevelIntro" parent="." instance=ExtResource("3_intro")]
+location_title = "LEVEL III — КОМПЕТЕНЦИЯ"
+ambience = ExtResource("4_hum")
