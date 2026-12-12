@@ -1,0 +1,106 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/shared/exit_door.gd" id="1_door"]
+[ext_resource type="AudioStream" path="res://assets/audio/door_closed.wav" id="2_closed"]
+[ext_resource type="AudioStream" path="res://assets/audio/door_open.wav" id="3_open"]
+
+[sub_resource type="BoxShape3D" id="DoorBlockerShape"]
+size = Vector3(2.2, 2.7, 0.35)
+
+[sub_resource type="BoxMesh" id="DoorLeafMesh"]
+size = Vector3(2.2, 2.7, 0.28)
+
+[sub_resource type="StandardMaterial3D" id="DoorLeafMaterial"]
+albedo_color = Color(0.19, 0.24, 0.3, 1)
+metallic = 0.4
+roughness = 0.34
+
+[sub_resource type="BoxMesh" id="FrameSideMesh"]
+size = Vector3(0.12, 2.8, 0.12)
+
+[sub_resource type="BoxMesh" id="FrameTopMesh"]
+size = Vector3(2.5, 0.12, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="ClosedFrameMaterial"]
+shading_mode = 0
+albedo_color = Color(0.75, 0.03, 0.025, 1)
+emission_enabled = true
+emission = Color(1, 0.02, 0.005, 1)
+emission_energy_multiplier = 3.2
+
+[sub_resource type="StandardMaterial3D" id="OpenFrameMaterial"]
+shading_mode = 0
+albedo_color = Color(0.025, 0.72, 0.14, 1)
+emission_enabled = true
+emission = Color(0.025, 1, 0.11, 1)
+emission_energy_multiplier = 3.2
+
+[node name="ExitDoor" type="StaticBody3D" groups=["interactable"]]
+script = ExtResource("1_door")
+
+[node name="Blocker" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.35, 0)
+shape = SubResource("DoorBlockerShape")
+
+[node name="DoorLeaf" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.35, 0)
+mesh = SubResource("DoorLeafMesh")
+surface_material_override/0 = SubResource("DoorLeafMaterial")
+
+[node name="FrameClosed" type="Node3D" parent="."]
+
+[node name="Left" type="MeshInstance3D" parent="FrameClosed"]
+position = Vector3(-1.22, 1.4, 0)
+mesh = SubResource("FrameSideMesh")
+surface_material_override/0 = SubResource("ClosedFrameMaterial")
+
+[node name="Right" type="MeshInstance3D" parent="FrameClosed"]
+position = Vector3(1.22, 1.4, 0)
+mesh = SubResource("FrameSideMesh")
+surface_material_override/0 = SubResource("ClosedFrameMaterial")
+
+[node name="Top" type="MeshInstance3D" parent="FrameClosed"]
+position = Vector3(0, 2.8, 0)
+mesh = SubResource("FrameTopMesh")
+surface_material_override/0 = SubResource("ClosedFrameMaterial")
+
+[node name="FrameOpen" type="Node3D" parent="."]
+visible = false
+
+[node name="Left" type="MeshInstance3D" parent="FrameOpen"]
+position = Vector3(-1.22, 1.4, 0)
+mesh = SubResource("FrameSideMesh")
+surface_material_override/0 = SubResource("OpenFrameMaterial")
+
+[node name="Right" type="MeshInstance3D" parent="FrameOpen"]
+position = Vector3(1.22, 1.4, 0)
+mesh = SubResource("FrameSideMesh")
+surface_material_override/0 = SubResource("OpenFrameMaterial")
+
+[node name="Top" type="MeshInstance3D" parent="FrameOpen"]
+position = Vector3(0, 2.8, 0)
+mesh = SubResource("FrameTopMesh")
+surface_material_override/0 = SubResource("OpenFrameMaterial")
+
+[node name="ClosedGlow" type="OmniLight3D" parent="."]
+position = Vector3(0, 1.4, 0.2)
+light_color = Color(1, 0.025, 0.015, 1)
+light_energy = 1.0
+omni_range = 4.0
+
+[node name="OpenGlow" type="OmniLight3D" parent="."]
+visible = false
+position = Vector3(0, 1.4, 0.3)
+light_color = Color(0.025, 1, 0.12, 1)
+light_energy = 1.5
+omni_range = 6.0
+
+[node name="ClosedSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("2_closed")
+volume_db = -6.0
+max_distance = 15.0
+
+[node name="OpenSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_open")
+volume_db = -6.0
+max_distance = 15.0

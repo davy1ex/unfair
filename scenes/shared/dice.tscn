@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/dice.gd" id="1_dice"]
+
+[sub_resource type="BoxShape3D" id="DiceShape"]
+size = Vector3(1.2, 1.2, 1.2)
+
+[sub_resource type="BoxMesh" id="DiceMesh"]
+size = Vector3(1.2, 1.2, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="DiceMaterial"]
+albedo_color = Color(0.9, 0.93, 0.97, 1)
+metallic = 0.08
+roughness = 0.36
+
+[sub_resource type="PhysicsMaterial" id="DicePhysicsMaterial"]
+bounce = 0.24
+friction = 0.72
+
+[node name="Dice" type="RigidBody3D"]
+mass = 1.0
+continuous_cd = true
+physics_material_override = SubResource("DicePhysicsMaterial")
+script = ExtResource("1_dice")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("DiceShape")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("DiceMesh")
+surface_material_override/0 = SubResource("DiceMaterial")

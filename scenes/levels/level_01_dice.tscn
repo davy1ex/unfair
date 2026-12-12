@@ -1,0 +1,46 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/level_01_dice_geometry.tscn" id="1_geometry"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/level_intro.tscn" id="3_intro"]
+[ext_resource type="AudioStream" path="res://assets/audio/level_hum.wav" id="4_hum"]
+[ext_resource type="PackedScene" path="res://scenes/shared/dice.tscn" id="5_dice"]
+[ext_resource type="PackedScene" path="res://scenes/shared/roll_button.tscn" id="6_button"]
+[ext_resource type="PackedScene" path="res://scenes/shared/exit_door.tscn" id="7_door"]
+[ext_resource type="PackedScene" path="res://scenes/shared/exit_boundary.tscn" id="8_exit"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_hud.tscn" id="9_hud"]
+[ext_resource type="Script" path="res://scripts/shared/die_face_equals_condition.gd" id="10_condition"]
+[ext_resource type="Script" path="res://scripts/levels/level_01_dice.gd" id="11_level"]
+
+[node name="Level01Dice" type="Node3D"]
+script = ExtResource("11_level")
+
+[node name="Geometry" parent="." instance=ExtResource("1_geometry")]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector3(0, 0.05, 4.7)
+
+[node name="Dice" parent="." instance=ExtResource("5_dice")]
+position = Vector3(0.4, 1.52, -0.2)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="RollButton" parent="." instance=ExtResource("6_button")]
+position = Vector3(-0.4, 0.8, 1.15)
+
+[node name="DieSixCondition" type="Node" parent="."]
+script = ExtResource("10_condition")
+die_path = NodePath("../Dice")
+expected_face = 6
+
+[node name="ExitDoor" parent="." instance=ExtResource("7_door")]
+position = Vector3(0, 0, -6.4)
+condition_path = NodePath("../DieSixCondition")
+
+[node name="ExitBoundary" parent="." instance=ExtResource("8_exit")]
+position = Vector3(0, 0, -10.7)
+
+[node name="InteractionHud" parent="." instance=ExtResource("9_hud")]
+
+[node name="LevelIntro" parent="." instance=ExtResource("3_intro")]
+location_title = "LEVEL I — УДАЧА"
+ambience = ExtResource("4_hum")

@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/shared/exit_boundary.gd" id="1_exit"]
+
+[sub_resource type="BoxShape3D" id="ExitShape"]
+size = Vector3(2.8, 2.8, 0.4)
+
+[node name="ExitBoundary" type="Area3D"]
+collision_layer = 0
+collision_mask = 1
+monitoring = true
+monitorable = false
+script = ExtResource("1_exit")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.4, 0)
+shape = SubResource("ExitShape")
