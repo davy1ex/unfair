@@ -1,6 +1,6 @@
 # Реестр внешних ассетов
 
-**Статус:** шаблон. На текущем этапе файлы не скачаны и не выбраны. Ассеты подбираются после утверждения визуальной задачи каждого уровня. Уровень 5 ещё не спроектирован.
+**Статус:** Task 4 использует один проверенный музыкальный трек CC0. Внешние модели и прочие ассеты не добавлялись. Уровень 5 ещё не спроектирован.
 
 ## Запись об ассете
 
@@ -21,6 +21,13 @@
 
 | ID | Название / категория | Уровень | Автор / источник | Ссылка и лицензия | Атрибуция | Версия / дата | Изменения | Путь / использование |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `l4_boss_music` | *Epic Endgame Cinematic* / музыка | 4 — музыка босса | cynicmusic / OpenGameArt.org | [страница ассета](https://opengameart.org/content/epic-endgame-cinematic), [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) | Не требуется. Рекомендуемая подпись: `Epic Endgame Cinematic by cynicmusic — OpenGameArt.org (CC0 1.0)` | WAV предоставлен пользователем 2026-12-12; 91,21 с | Скопирован без изменений (SHA-256 совпадает с исходником); Godot импортирует WAV | `assets/audio/ChoirChordsBassMaster.wav`; музыка уровня 4 после появления полосы босса |
+
+## Исследование музыки Task 4
+
+Используется файл **Epic Endgame Cinematic** автора **cynicmusic**, [страница на OpenGameArt](https://opengameart.org/content/epic-endgame-cinematic), локальный файл `assets/audio/ChoirChordsBassMaster.wav`. Страница указывает точную лицензию **CC0 1.0 Universal** ([текст лицензии](https://creativecommons.org/publicdomain/zero/1.0/)); распространение и изменение разрешены, обязательная атрибуция не требуется. На странице также указан courtesy/copyright notice `http://cynicmusic.com` и `http://pixelsphere.org`; рекомендуемая подпись: `Epic Endgame Cinematic by cynicmusic — OpenGameArt.org (CC0 1.0)`, без заявления об одобрении автором.
+
+Пользователь поместил WAV в `~/Downloads/ChoirChordsBassMaster.wav`; файл целиком скопирован без изменений и используется в сцене уровня 4. SHA-256 исходника и копии совпадает: `3cf6f2cb4eb4c22d86da2a5fc6dbada9d9484f57f42e017f5c9b7e6096796bd6`. Формат — float PCM, стерео, 44,1 kHz; длительность — 91,21 с. Атрибуция, формат и путь отражены в записи реестра выше.
 
 ## Проверка перед включением в проект
 

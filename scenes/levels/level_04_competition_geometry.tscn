@@ -1,0 +1,683 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Shader" path="res://shaders/grid_surface.gdshader" id="1_grid"]
+
+[sub_resource type="ShaderMaterial" id="FloorMaterial"]
+shader = ExtResource("1_grid")
+shader_parameter/base_color = Color(0.035, 0.045, 0.065, 1)
+shader_parameter/grid_color = Color(0.2, 0.25, 0.34, 1)
+shader_parameter/grid_count = Vector2(12, 24)
+shader_parameter/line_width = 0.018
+
+[sub_resource type="ShaderMaterial" id="WallMaterial"]
+shader = ExtResource("1_grid")
+shader_parameter/base_color = Color(0.055, 0.07, 0.1, 1)
+shader_parameter/grid_color = Color(0.22, 0.27, 0.37, 1)
+shader_parameter/grid_count = Vector2(12, 6)
+shader_parameter/line_width = 0.018
+
+[sub_resource type="StandardMaterial3D" id="TrimMaterial"]
+albedo_color = Color(0.2, 0.045, 0.04, 1)
+metallic = 0.24
+roughness = 0.54
+emission_enabled = true
+emission = Color(0.24, 0.014, 0.008, 1)
+emission_energy_multiplier = 0.55
+
+[sub_resource type="StandardMaterial3D" id="GreenMaterial"]
+albedo_color = Color(0.025, 0.52, 0.14, 1)
+metallic = 0.12
+roughness = 0.34
+emission_enabled = true
+emission = Color(0.015, 0.85, 0.1, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="StandardMaterial3D" id="TrainingMaterial"]
+albedo_color = Color(0.2, 0.19, 0.15, 1)
+metallic = 0.06
+roughness = 0.61
+
+[sub_resource type="StandardMaterial3D" id="VictimMaterial"]
+albedo_color = Color(0.19, 0.29, 0.34, 1)
+roughness = 0.74
+
+[sub_resource type="StandardMaterial3D" id="VictimHeadMaterial"]
+albedo_color = Color(0.56, 0.62, 0.66, 1)
+roughness = 0.82
+
+[sub_resource type="BoxMesh" id="UnitBoxMesh"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="UnitBoxShape"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="Environment" id="DarkEnvironment"]
+background_mode = 1
+background_color = Color(0.018, 0.024, 0.04, 1)
+ambient_light_source = 1
+ambient_light_color = Color(0.17, 0.19, 0.26, 1)
+ambient_light_energy = 0.42
+
+[sub_resource type="CapsuleMesh" id="VictimBodyMesh"]
+radius = 0.28
+height = 1.3
+
+[sub_resource type="SphereMesh" id="VictimHeadMesh"]
+radius = 0.24
+height = 0.48
+
+[sub_resource type="BoxMesh" id="VictimArmMesh"]
+size = Vector3(0.18, 0.78, 0.2)
+
+[node name="Geometry" type="Node3D"]
+
+[node name="GeneratedGeometry" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="GeneratedGeometry"]
+environment = SubResource("DarkEnvironment")
+
+[node name="WorldFill" type="DirectionalLight3D" parent="GeneratedGeometry"]
+rotation_degrees = Vector3(-48, -22, 0)
+light_color = Color(0.35, 0.42, 0.6, 1)
+light_energy = 0.35
+
+[node name="HallFloor" type="StaticBody3D" parent="GeneratedGeometry"]
+position = Vector3(0, -0.15, 0)
+scale = Vector3(8, 0.3, 36)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/HallFloor"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("FloorMaterial")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneratedGeometry/HallFloor"]
+shape = SubResource("UnitBoxShape")
+
+[node name="WestWall" type="StaticBody3D" parent="GeneratedGeometry"]
+position = Vector3(-4.05, 3, 0)
+scale = Vector3(0.3, 6, 36)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/WestWall"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneratedGeometry/WestWall"]
+shape = SubResource("UnitBoxShape")
+
+[node name="EastWallNorth" type="StaticBody3D" parent="GeneratedGeometry"]
+position = Vector3(4.05, 3, 10)
+scale = Vector3(0.3, 6, 16)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/EastWallNorth"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneratedGeometry/EastWallNorth"]
+shape = SubResource("UnitBoxShape")
+
+[node name="EastWallSouth" type="StaticBody3D" parent="GeneratedGeometry"]
+position = Vector3(4.05, 3, -13)
+scale = Vector3(0.3, 6, 10)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/EastWallSouth"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneratedGeometry/EastWallSouth"]
+shape = SubResource("UnitBoxShape")
+
+[node name="EntranceWall" type="StaticBody3D" parent="GeneratedGeometry"]
+position = Vector3(0, 3, 18.1)
+scale = Vector3(8.4, 6, 0.35)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/EntranceWall"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneratedGeometry/EntranceWall"]
+shape = SubResource("UnitBoxShape")
+
+[node name="HallHeader" type="StaticBody3D" parent="GeneratedGeometry"]
+position = Vector3(0, 5.95, 0)
+scale = Vector3(8, 0.3, 36)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/HallHeader"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneratedGeometry/HallHeader"]
+shape = SubResource("UnitBoxShape")
+
+[node name="TrainingFloor" type="StaticBody3D" parent="GeneratedGeometry"]
+position = Vector3(9, -0.15, -3)
+scale = Vector3(10, 0.3, 10)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/TrainingFloor"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("TrainingMaterial")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneratedGeometry/TrainingFloor"]
+shape = SubResource("UnitBoxShape")
+
+[node name="TrainingOuterWall" type="StaticBody3D" parent="GeneratedGeometry"]
+position = Vector3(14.05, 2.6, -3)
+scale = Vector3(0.3, 5.2, 10.2)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/TrainingOuterWall"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneratedGeometry/TrainingOuterWall"]
+shape = SubResource("UnitBoxShape")
+
+[node name="TrainingBackWall" type="StaticBody3D" parent="GeneratedGeometry"]
+position = Vector3(9, 2.6, -8.05)
+scale = Vector3(10, 5.2, 0.3)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/TrainingBackWall"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneratedGeometry/TrainingBackWall"]
+shape = SubResource("UnitBoxShape")
+
+[node name="TrainingFrontWall" type="StaticBody3D" parent="GeneratedGeometry"]
+position = Vector3(9, 2.6, 2.05)
+scale = Vector3(10, 5.2, 0.3)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/TrainingFrontWall"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneratedGeometry/TrainingFrontWall"]
+shape = SubResource("UnitBoxShape")
+
+[node name="TrainingHeader" type="StaticBody3D" parent="GeneratedGeometry"]
+position = Vector3(9, 5.25, -3)
+scale = Vector3(10, 0.25, 10)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/TrainingHeader"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneratedGeometry/TrainingHeader"]
+shape = SubResource("UnitBoxShape")
+
+[node name="ExitPillarLeft" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(-1.85, 1.62, -15.3)
+scale = Vector3(0.24, 3.24, 0.42)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/ExitPillarLeft"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("GreenMaterial")
+
+[node name="ExitPillarRight" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(1.85, 1.62, -15.3)
+scale = Vector3(0.24, 3.24, 0.42)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/ExitPillarRight"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("GreenMaterial")
+
+[node name="ExitLintel" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 3.25, -15.3)
+scale = Vector3(3.9, 0.22, 0.42)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/ExitLintel"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("GreenMaterial")
+
+[node name="ExitThreshold" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 0.025, -15.3)
+scale = Vector3(3.6, 0.05, 0.7)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/ExitThreshold"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("GreenMaterial")
+
+[node name="ExitExteriorFloor" type="StaticBody3D" parent="GeneratedGeometry"]
+position = Vector3(0, -0.15, -19)
+scale = Vector3(5, 0.3, 7)
+collision_layer = 1
+collision_mask = 1
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/ExitExteriorFloor"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("FloorMaterial")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GeneratedGeometry/ExitExteriorFloor"]
+shape = SubResource("UnitBoxShape")
+
+[node name="Beam_0" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 5.45, 12)
+scale = Vector3(8, 0.25, 0.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/Beam_0"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("TrimMaterial")
+
+[node name="WestRib_0" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(-3.55, 3, 12)
+scale = Vector3(0.18, 5.8, 0.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/WestRib_0"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("TrimMaterial")
+
+[node name="EastRib_0" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(3.55, 3, 12)
+scale = Vector3(0.18, 5.8, 0.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/EastRib_0"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("TrimMaterial")
+
+[node name="Beam_1" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 5.45, 5)
+scale = Vector3(8, 0.25, 0.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/Beam_1"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("TrimMaterial")
+
+[node name="WestRib_1" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(-3.55, 3, 5)
+scale = Vector3(0.18, 5.8, 0.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/WestRib_1"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("TrimMaterial")
+
+[node name="EastRib_1" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(3.55, 3, 5)
+scale = Vector3(0.18, 5.8, 0.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/EastRib_1"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("TrimMaterial")
+
+[node name="Beam_2" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 5.45, -2)
+scale = Vector3(8, 0.25, 0.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/Beam_2"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("TrimMaterial")
+
+[node name="WestRib_2" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(-3.55, 3, -2)
+scale = Vector3(0.18, 5.8, 0.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/WestRib_2"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("TrimMaterial")
+
+[node name="EastRib_2" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(3.55, 3, -2)
+scale = Vector3(0.18, 5.8, 0.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/EastRib_2"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("TrimMaterial")
+
+[node name="Beam_3" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 5.45, -9)
+scale = Vector3(8, 0.25, 0.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/Beam_3"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("TrimMaterial")
+
+[node name="WestRib_3" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(-3.55, 3, -9)
+scale = Vector3(0.18, 5.8, 0.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/WestRib_3"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("TrimMaterial")
+
+[node name="EastRib_3" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(3.55, 3, -9)
+scale = Vector3(0.18, 5.8, 0.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/EastRib_3"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("TrimMaterial")
+
+[node name="Beam_4" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 5.45, -16)
+scale = Vector3(8, 0.25, 0.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/Beam_4"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("TrimMaterial")
+
+[node name="WestRib_4" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(-3.55, 3, -16)
+scale = Vector3(0.18, 5.8, 0.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/WestRib_4"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("TrimMaterial")
+
+[node name="EastRib_4" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(3.55, 3, -16)
+scale = Vector3(0.18, 5.8, 0.4)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/EastRib_4"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("TrimMaterial")
+
+[node name="FloorCrossSeam_0" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 0.008, 16.5)
+scale = Vector3(7.94, 0.012, 0.018)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorCrossSeam_0"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorCrossSeam_1" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 0.008, 14.5)
+scale = Vector3(7.94, 0.012, 0.018)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorCrossSeam_1"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorCrossSeam_2" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 0.008, 12.5)
+scale = Vector3(7.94, 0.012, 0.018)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorCrossSeam_2"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorCrossSeam_3" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 0.008, 10.5)
+scale = Vector3(7.94, 0.012, 0.018)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorCrossSeam_3"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorCrossSeam_4" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 0.008, 8.5)
+scale = Vector3(7.94, 0.012, 0.018)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorCrossSeam_4"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorCrossSeam_5" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 0.008, 6.5)
+scale = Vector3(7.94, 0.012, 0.018)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorCrossSeam_5"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorCrossSeam_6" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 0.008, 4.5)
+scale = Vector3(7.94, 0.012, 0.018)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorCrossSeam_6"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorCrossSeam_7" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 0.008, 2.5)
+scale = Vector3(7.94, 0.012, 0.018)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorCrossSeam_7"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorCrossSeam_8" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 0.008, 0.5)
+scale = Vector3(7.94, 0.012, 0.018)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorCrossSeam_8"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorCrossSeam_9" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 0.008, -1.5)
+scale = Vector3(7.94, 0.012, 0.018)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorCrossSeam_9"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorCrossSeam_10" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 0.008, -3.5)
+scale = Vector3(7.94, 0.012, 0.018)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorCrossSeam_10"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorCrossSeam_11" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 0.008, -5.5)
+scale = Vector3(7.94, 0.012, 0.018)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorCrossSeam_11"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorCrossSeam_12" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 0.008, -7.5)
+scale = Vector3(7.94, 0.012, 0.018)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorCrossSeam_12"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorCrossSeam_13" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 0.008, -9.5)
+scale = Vector3(7.94, 0.012, 0.018)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorCrossSeam_13"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorCrossSeam_14" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 0.008, -11.5)
+scale = Vector3(7.94, 0.012, 0.018)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorCrossSeam_14"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorCrossSeam_15" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 0.008, -13.5)
+scale = Vector3(7.94, 0.012, 0.018)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorCrossSeam_15"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorCrossSeam_16" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 0.008, -15.5)
+scale = Vector3(7.94, 0.012, 0.018)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorCrossSeam_16"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorCrossSeam_17" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0, 0.008, -17.5)
+scale = Vector3(7.94, 0.012, 0.018)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorCrossSeam_17"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorLongSeam_0" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(-3.2, 0.009, 0)
+scale = Vector3(0.018, 0.012, 35.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorLongSeam_0"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorLongSeam_1" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(-1.6, 0.009, 0)
+scale = Vector3(0.018, 0.012, 35.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorLongSeam_1"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorLongSeam_2" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(0.0, 0.009, 0)
+scale = Vector3(0.018, 0.012, 35.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorLongSeam_2"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorLongSeam_3" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(1.6000000000000005, 0.009, 0)
+scale = Vector3(0.018, 0.012, 35.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorLongSeam_3"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="FloorLongSeam_4" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(3.2, 0.009, 0)
+scale = Vector3(0.018, 0.012, 35.8)
+
+[node name="Mesh" type="MeshInstance3D" parent="GeneratedGeometry/FloorLongSeam_4"]
+mesh = SubResource("UnitBoxMesh")
+material_override = SubResource("WallMaterial")
+
+[node name="HallSpot" type="SpotLight3D" parent="GeneratedGeometry"]
+position = Vector3(0, 5, -3.2)
+rotation_degrees = Vector3(-72, 0, 0)
+light_color = Color(0.74, 0.81, 1, 1)
+light_energy = 2.2
+spot_range = 17.0
+spot_angle = 68.0
+
+[node name="ExitWash" type="OmniLight3D" parent="GeneratedGeometry"]
+position = Vector3(0, 1.6, -15)
+light_color = Color(0.025, 1, 0.19, 1)
+light_energy = 1.35
+omni_range = 8.0
+
+[node name="EmergencyRed" type="OmniLight3D" parent="GeneratedGeometry"]
+position = Vector3(-3.8, 3, -8)
+light_color = Color(0.95, 0.025, 0.01, 1)
+light_energy = 0.42
+omni_range = 9.0
+
+[node name="TrainingLight" type="OmniLight3D" parent="GeneratedGeometry"]
+position = Vector3(9, 4.4, -3)
+light_color = Color(1, 0.78, 0.48, 1)
+light_energy = 3.2
+omni_range = 13.0
+
+[node name="Victim" type="Node3D" parent="GeneratedGeometry"]
+position = Vector3(1.1, 0, -4.4)
+
+[node name="Body" type="MeshInstance3D" parent="GeneratedGeometry/Victim"]
+position = Vector3(0, 0.98, 0)
+mesh = SubResource("VictimBodyMesh")
+material_override = SubResource("VictimMaterial")
+
+[node name="Head" type="MeshInstance3D" parent="GeneratedGeometry/Victim"]
+position = Vector3(0, 1.78, 0)
+mesh = SubResource("VictimHeadMesh")
+material_override = SubResource("VictimHeadMaterial")
+
+[node name="LeftArm" type="MeshInstance3D" parent="GeneratedGeometry/Victim"]
+position = Vector3(-0.4, 0.98, 0)
+mesh = SubResource("VictimArmMesh")
+material_override = SubResource("VictimMaterial")
+
+[node name="RightArm" type="MeshInstance3D" parent="GeneratedGeometry/Victim"]
+position = Vector3(0.4, 0.98, 0)
+mesh = SubResource("VictimArmMesh")
+material_override = SubResource("VictimMaterial")
+
+[node name="VictimLight" type="OmniLight3D" parent="GeneratedGeometry"]
+position = Vector3(1.1, 2.2, -4.4)
+light_color = Color(0.88, 0.48, 0.32, 1)
+light_energy = 1.4
+omni_range = 4.0
+
+[node name="HallPrompt" type="Label3D" parent="GeneratedGeometry"]
+position = Vector3(0, 4.55, 12.8)
+font_size = 66
+pixel_size = 0.004
+modulate = Color(0.75, 0.18, 0.13, 1)
+outline_size = 5
+text = "NO EXIT IS FREE"
+horizontal_alignment = 1
+
+[node name="PosterStrength" type="Label3D" parent="GeneratedGeometry"]
+position = Vector3(9, 4, -7.86)
+font_size = 68
+pixel_size = 0.004
+modulate = Color(1, 0.73, 0.34, 1)
+outline_size = 5
+text = "PREPARE. IMPROVE. SURVIVE."
+horizontal_alignment = 1
+
+[node name="PosterPractice" type="Label3D" parent="GeneratedGeometry"]
+position = Vector3(9, 2.8, -7.86)
+font_size = 48
+pixel_size = 0.004
+modulate = Color(0.85, 0.91, 1, 1)
+outline_size = 5
+text = "EVERY HIT MAKES YOU STRONGER"
+horizontal_alignment = 1
+
+[node name="PosterBoss" type="Label3D" parent="GeneratedGeometry"]
+position = Vector3(9, 1.85, -7.86)
+font_size = 42
+pixel_size = 0.004
+modulate = Color(1, 0.49, 0.35, 1)
+outline_size = 5
+text = "DON'T FACE IT UNPREPARED"
+horizontal_alignment = 1
+
+[node name="TrainingHeaderText" type="Label3D" parent="GeneratedGeometry"]
+position = Vector3(9, 4.8, 0.7)
+font_size = 52
+pixel_size = 0.004
+modulate = Color(1, 0.84, 0.54, 1)
+outline_size = 5
+text = "OPTIONAL TRAINING"
+horizontal_alignment = 1
+
+[node name="ExitSign" type="Label3D" parent="GeneratedGeometry"]
+position = Vector3(0, 3.75, -15.05)
+font_size = 74
+pixel_size = 0.004
+modulate = Color(0.32, 1, 0.44, 1)
+outline_size = 5
+text = "EXIT"
+horizontal_alignment = 1

@@ -16,6 +16,7 @@ var _next_motivation_roll: int = MOTIVATION_INTERVAL
 
 
 func _ready() -> void:
+	add_to_group("gameplay_level")
 	$ExitBoundary.level_completed.connect(_on_level_completed)
 	$Dice.roll_started.connect(_on_dice_roll_started)
 	$Dice.result_changed.connect(_on_dice_result_changed)
@@ -32,6 +33,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_level_completed() -> void:
 	$InteractionHud.show_completion()
+	CampaignManager.complete_current_level_for_scene(scene_file_path)
 
 
 func _on_dice_roll_started() -> void:

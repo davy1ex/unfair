@@ -59,6 +59,7 @@ var _reset_in_progress: bool = false
 
 
 func _ready() -> void:
+	add_to_group("gameplay_level")
 	set_process_input(true)
 	_initial_player_transform = $Player.global_transform
 
@@ -134,3 +135,4 @@ func _return_player_to_start() -> void:
 
 func _on_level_completed() -> void:
 	$InteractionHud.show_completion()
+	CampaignManager.complete_current_level_for_scene(scene_file_path)

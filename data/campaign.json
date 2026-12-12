@@ -1,0 +1,40 @@
+{
+	"schema_version": 1,
+	"campaign_id": "unfair.current_build",
+	"title": "UNFAIR",
+	"campaign_complete": false,
+	"levels": [
+		{
+			"level_id": "level.dice",
+			"title": "LEVEL I — УДАЧА",
+			"scene_path": "res://scenes/levels/level_01_dice.tscn",
+			"enabled": true,
+			"order": 10,
+			"role": "standard"
+		},
+		{
+			"level_id": "level.requirements",
+			"title": "LEVEL II — ТРЕБОВАНИЯ",
+			"scene_path": "res://scenes/levels/level_02_requirements.tscn",
+			"enabled": true,
+			"order": 20,
+			"role": "standard"
+		},
+		{
+			"level_id": "level.competence",
+			"title": "LEVEL III — КОМПЕТЕНЦИЯ",
+			"scene_path": "res://scenes/levels/level_03_competence.tscn",
+			"enabled": true,
+			"order": 30,
+			"role": "standard"
+		},
+		{
+			"level_id": "level.competition",
+			"title": "LEVEL IV — КОНКУРЕНЦИЯ",
+			"scene_path": "res://scenes/levels/level_04_competition.tscn",
+			"enabled": true,
+			"order": 40,
+			"role": "standard"
+		}
+	]
+}

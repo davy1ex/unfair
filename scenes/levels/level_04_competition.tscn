@@ -1,0 +1,72 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/levels/level_04_competition_geometry.tscn" id="1_geometry"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/level_intro.tscn" id="3_intro"]
+[ext_resource type="AudioStream" path="res://assets/audio/level_hum.wav" id="4_hum"]
+[ext_resource type="PackedScene" path="res://scenes/shared/exit_boundary.tscn" id="5_exit"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_hud.tscn" id="6_interaction"]
+[ext_resource type="Script" path="res://scripts/shared/inspector_registry.gd" id="7_registry"]
+[ext_resource type="PackedScene" path="res://scenes/shared/object_inspector.tscn" id="8_inspector"]
+[ext_resource type="Script" path="res://scripts/levels/level_04_competition.gd" id="9_level"]
+[ext_resource type="Script" path="res://scripts/player/player_parameters.gd" id="10_parameters"]
+[ext_resource type="Script" path="res://scripts/levels/level_04_player_stats.gd" id="11_stats"]
+[ext_resource type="Script" path="res://scripts/shared/inspectable_entity.gd" id="12_inspectable"]
+[ext_resource type="PackedScene" path="res://scenes/shared/training_dummy.tscn" id="13_dummy"]
+[ext_resource type="PackedScene" path="res://scenes/shared/competition_boss.tscn" id="14_boss"]
+[ext_resource type="PackedScene" path="res://scenes/shared/level_04_hud.tscn" id="15_hud"]
+[ext_resource type="AudioStream" path="res://assets/audio/ChoirChordsBassMaster.wav" id="16_boss_music"]
+
+[sub_resource type="Resource" id="Level4PlayerParameters"]
+script = ExtResource("10_parameters")
+move_speed = 5.2
+jump_velocity = 5.4
+gravity = 12.0
+mouse_sensitivity = 0.0025
+min_pitch_degrees = -85.0
+max_pitch_degrees = 85.0
+
+[node name="Level04Competition" type="Node3D"]
+script = ExtResource("9_level")
+
+[node name="Geometry" parent="." instance=ExtResource("1_geometry")]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector3(0, 0.04, 14.0)
+parameters = SubResource("Level4PlayerParameters")
+
+[node name="CombatStats" type="Node" parent="Player"]
+script = ExtResource("11_stats")
+
+[node name="InspectableEntity" type="Node" parent="Player"]
+script = ExtResource("12_inspectable")
+
+[node name="Boss" parent="." instance=ExtResource("14_boss")]
+position = Vector3(-1.5, 0.0, -8.0)
+
+[node name="TrainingDummy" parent="." instance=ExtResource("13_dummy")]
+position = Vector3(9.0, 0.0, -3.4)
+
+[node name="ExitBoundary" parent="." instance=ExtResource("5_exit")]
+position = Vector3(0.0, 0.0, -17.25)
+
+[node name="InteractionHud" parent="." instance=ExtResource("6_interaction")]
+
+[node name="InspectorRegistry" type="Node" parent="."]
+script = ExtResource("7_registry")
+
+[node name="ObjectInspector" parent="." instance=ExtResource("8_inspector")]
+registry_path = NodePath("../InspectorRegistry")
+player_path = NodePath("../Player")
+
+[node name="CombatHud" parent="." instance=ExtResource("15_hud")]
+
+[node name="BossMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("16_boss_music")
+autoplay = true
+volume_db = -7.0
+bus = "Master"
+
+[node name="LevelIntro" parent="." instance=ExtResource("3_intro")]
+location_title = "LEVEL IV — КОНКУРЕНЦИЯ"
+ambience = ExtResource("4_hum")

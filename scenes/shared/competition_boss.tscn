@@ -1,0 +1,133 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/shared/competition_boss.gd" id="1_boss"]
+[ext_resource type="Script" path="res://scripts/shared/inspectable_entity.gd" id="2_inspectable"]
+[ext_resource type="AudioStream" path="res://assets/audio/boss_slam.wav" id="3_slam"]
+[ext_resource type="AudioStream" path="res://assets/audio/boss_roar.wav" id="4_roar"]
+
+[sub_resource type="BoxShape3D" id="BossCollision"]
+size = Vector3(3.2, 5.7, 2.4)
+
+[sub_resource type="SphereShape3D" id="AggressionShape"]
+radius = 5.4
+
+[sub_resource type="BoxMesh" id="BossTorsoMesh"]
+size = Vector3(3.0, 3.2, 1.65)
+
+[sub_resource type="SphereMesh" id="BossHeadMesh"]
+radius = 1.02
+height = 1.85
+
+[sub_resource type="BoxMesh" id="BossArmMesh"]
+size = Vector3(0.82, 3.45, 0.9)
+
+[sub_resource type="BoxMesh" id="BossLegMesh"]
+size = Vector3(1.0, 2.1, 1.0)
+
+[sub_resource type="SphereMesh" id="EyeMesh"]
+radius = 0.15
+height = 0.3
+
+[sub_resource type="StandardMaterial3D" id="BossHideMaterial"]
+albedo_color = Color(0.055, 0.025, 0.04, 1)
+metallic = 0.22
+roughness = 0.48
+
+[sub_resource type="StandardMaterial3D" id="EyeMaterial"]
+shading_mode = 0
+albedo_color = Color(1, 0.015, 0.005, 1)
+emission_enabled = true
+emission = Color(1, 0.0, 0.0, 1)
+emission_energy_multiplier = 4.0
+
+[node name="CompetitionBoss" type="StaticBody3D" groups=["boss"]]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_boss")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 2.85, 0)
+shape = SubResource("BossCollision")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="Torso" type="MeshInstance3D" parent="VisualRoot"]
+position = Vector3(0, 2.65, 0)
+mesh = SubResource("BossTorsoMesh")
+surface_material_override/0 = SubResource("BossHideMaterial")
+
+[node name="Head" type="MeshInstance3D" parent="VisualRoot"]
+position = Vector3(0, 4.87, 0.0)
+mesh = SubResource("BossHeadMesh")
+surface_material_override/0 = SubResource("BossHideMaterial")
+
+[node name="LeftArmPivot" type="Node3D" parent="VisualRoot"]
+position = Vector3(-1.85, 4.4, 0.0)
+
+[node name="LeftArm" type="MeshInstance3D" parent="VisualRoot/LeftArmPivot"]
+position = Vector3(0, -1.7, 0)
+rotation = Vector3(0, 0, -0.14)
+mesh = SubResource("BossArmMesh")
+surface_material_override/0 = SubResource("BossHideMaterial")
+
+[node name="RightArmPivot" type="Node3D" parent="VisualRoot"]
+position = Vector3(1.85, 4.4, 0.0)
+
+[node name="RightArm" type="MeshInstance3D" parent="VisualRoot/RightArmPivot"]
+position = Vector3(0, -1.7, 0)
+rotation = Vector3(0, 0, 0.14)
+mesh = SubResource("BossArmMesh")
+surface_material_override/0 = SubResource("BossHideMaterial")
+
+[node name="LeftLeg" type="MeshInstance3D" parent="VisualRoot"]
+position = Vector3(-0.72, 0.95, 0.0)
+mesh = SubResource("BossLegMesh")
+surface_material_override/0 = SubResource("BossHideMaterial")
+
+[node name="RightLeg" type="MeshInstance3D" parent="VisualRoot"]
+position = Vector3(0.72, 0.95, 0.0)
+mesh = SubResource("BossLegMesh")
+surface_material_override/0 = SubResource("BossHideMaterial")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="VisualRoot"]
+position = Vector3(-0.34, 4.92, 0.9)
+mesh = SubResource("EyeMesh")
+surface_material_override/0 = SubResource("EyeMaterial")
+
+[node name="EyeRight" type="MeshInstance3D" parent="VisualRoot"]
+position = Vector3(0.34, 4.92, 0.9)
+mesh = SubResource("EyeMesh")
+surface_material_override/0 = SubResource("EyeMaterial")
+
+[node name="EyeGlow" type="OmniLight3D" parent="VisualRoot"]
+position = Vector3(0, 4.86, 0.75)
+light_color = Color(1, 0.012, 0.005, 1)
+light_energy = 1.6
+omni_range = 5.0
+
+[node name="AggressionZone" type="Area3D" parent="."]
+position = Vector3(0, 2.65, 0)
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AggressionZone"]
+shape = SubResource("AggressionShape")
+
+[node name="InspectableEntity" type="Node" parent="."]
+script = ExtResource("2_inspectable")
+
+[node name="AttackSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_slam")
+volume_db = 8.0
+bus = "Master"
+unit_size = 5.0
+max_distance = 60.0
+position = Vector3(0, 2.2, 0.8)
+
+[node name="RoarSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_roar")
+volume_db = 4.0
+bus = "Master"
+unit_size = 10.0
+max_distance = 70.0
+position = Vector3(0, 4.55, 1.0)

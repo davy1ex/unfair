@@ -5,6 +5,7 @@ var _reset_in_progress: bool = false
 
 
 func _ready() -> void:
+	add_to_group("gameplay_level")
 	set_process_input(true)
 	var cube := $Cube as MassCube
 	var plate := $PressurePlate as PressurePlate
@@ -63,6 +64,7 @@ func reset_room() -> void:
 
 func _on_level_completed() -> void:
 	$InteractionHud.show_completion()
+	CampaignManager.complete_current_level_for_scene(scene_file_path)
 
 
 func _update_requirement_sign(mass_kg: float) -> void:
