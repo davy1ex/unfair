@@ -14,6 +14,7 @@ UNFAIR is a single-player first-person game set inside a simulation whose rules 
 - [Project documentation](#project-documentation)
 - [Adding built-in levels](#adding-built-in-levels)
 - [Task 0 prototype](#task-0-prototype)
+- [License](#license)
 
 ## Run the project
 
@@ -50,6 +51,7 @@ The design, architecture, roadmap, level briefs, and implementation notes are cu
 - [Asset registry](docs/assets.md)
 - [Decisions and open questions](docs/decisions.md)
 - [Changelog](CHANGELOG.md)
+- [MIT License](LICENSE) — license for original project code and materials; third-party assets retain their own licenses.
 
 ## Adding built-in levels
 
@@ -58,3 +60,7 @@ New community-authored levels are added to the trusted Godot source project. Sta
 ## Task 0 prototype
 
 Task 0 provides a reusable first-person player, a simple grid test room, and a location-title intro with a low ambient hum. The room is a movement prototype, not a required layout for future levels. Levels can use corridors and connected rooms with arbitrary shapes. See [Task 0](docs/tasks/task0.md) and its [implementation notes](docs/tasks/task0-implementation-notes.md).
+
+## License
+
+Original UNFAIR code and materials are distributed under the [MIT License](LICENSE), Copyright © 2026 davy1ex. Third-party assets are not relicensed under MIT; their separate terms are listed in the [asset registry](docs/assets.md).
